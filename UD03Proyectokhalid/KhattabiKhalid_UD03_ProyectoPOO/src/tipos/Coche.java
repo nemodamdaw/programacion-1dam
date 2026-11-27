@@ -5,7 +5,7 @@ import java.util.Objects;
 public class Coche {
 
 	private final String codigo;
-	private final String matriculo;
+	private final String matricula;
 	private final String marca;
 	private final String modelo;
 	private Double precioEstimado;
@@ -13,7 +13,7 @@ public class Coche {
 
 	public Coche(String codigo, String matriculo, String marca, String modelo, Double precioEstimado, Estado estado) {
 		this.codigo = codigo;
-		this.matriculo = matriculo;
+		this.matricula = matriculo;
 		this.marca = marca;
 		this.modelo = modelo;
 		this.precioEstimado = precioEstimado;
@@ -41,7 +41,7 @@ public class Coche {
 	}
 
 	public String getMatriculo() {
-		return matriculo;
+		return matricula;
 	}
 
 	public String getMarca() {
@@ -54,13 +54,13 @@ public class Coche {
 
 	@Override
 	public String toString() {
-		return "Coche [codigo=" + codigo + ", matriculo=" + matriculo + ", marca=" + marca + ", modelo=" + modelo
+		return "Coche [codigo=" + codigo + ", matriculo=" + matricula + ", marca=" + marca + ", modelo=" + modelo
 				+ ", precioEstimado=" + precioEstimado + ", estado=" + estado + "]";
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(marca);
+		return Objects.hash(matricula);
 	}
 
 	@Override
@@ -72,28 +72,28 @@ public class Coche {
 		if (getClass() != obj.getClass())
 			return false;
 		Coche other = (Coche) obj;
-		return Objects.equals(marca, other.marca);
+		return Objects.equals(matricula, other.matricula);
 	}
-	
+
 	public Double Descuento(Integer des) {
-		
-		Double res=getPrecioEstimado();
-		
-		res=res-(res*des)/100;
-		
+
+		Double res = getPrecioEstimado();
+
+		res = res - (res * des) / 100;
+
 		return res;
-		
+
 	}
-	
-public Double DiferenciaEntreCoche(Coche c) {
-		
-		Double precioActual=getPrecioEstimado();
-		Double precioComparacion=c.getPrecioEstimado();
-		
-		Double Resultado=precioActual-precioComparacion;
-		
+
+	public Double DiferenciaEntreCoche(Coche c) {
+
+		Double precioActual = getPrecioEstimado();
+		Double precioComparacion = c.getPrecioEstimado();
+
+		Double Resultado = precioActual - precioComparacion;
+
 		return Resultado;
-		
+
 	}
 
 }

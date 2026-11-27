@@ -6,7 +6,7 @@ import java.util.List;
 public class Taller {
 
 	private final String nombre;
-	private List<Coche>coches;
+	private List<Coche> coches;
 	
 	public Taller(String nombre) {
 		this.nombre = nombre;
@@ -15,7 +15,8 @@ public class Taller {
 	
 	
 	public List<Coche> getCoches() {
-		return coches;
+		//return coches;
+		return new ArrayList<>(coches);
 	}
 	public void setCoches(List<Coche> coches) {
 		this.coches = coches;
