@@ -1,6 +1,7 @@
 package tipos;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Carrera {
@@ -9,7 +10,7 @@ public class Carrera {
 	
 	public Carrera(LocalDateTime fechaCarrera, List<Caballo> caballos) {
 		this.fechaCarrera = fechaCarrera;
-		this.caballos = caballos;
+		this.caballos = new ArrayList<>(caballos);
 	}
 
 	public LocalDateTime getFechaCarrera() {
