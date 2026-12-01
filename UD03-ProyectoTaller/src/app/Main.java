@@ -1,0 +1,27 @@
+package app;
+import modelo.Coche;
+import modelo.Taller;
+
+public class Main {
+    public static void main(String[] args) {
+        Taller taller = new Taller("Taller Nervión");
+        Coche a = new Coche("1234ABC", "Seat Ibiza", 90000, 120);
+        Coche b = new Coche("2345BCD", "Renault Clio", 40000, 80);
+        Coche c = new Coche("3456CDE", "Dacia Duster", 150000, 300);
+        taller.agregarCoche(a);
+        taller.agregarCoche(b);
+        taller.agregarCoche(c);
+        Coche repetido = new Coche("1234abc", "Otro modelo");
+
+        System.out.println(a == repetido); // false
+        System.out.println(a.equals(repetido)); // true
+        System.out.println(taller.agregarCoche(repetido)); // false
+        System.out.println(taller.getNumeroCoches()); // 3
+        System.out.println(taller.getCosteTotal()); // 500.0
+        System.out.println(taller.getCosteMedio());
+        System.out.println(taller.getCocheMasCaro());
+        System.out.println(taller.buscarCoche("2345bcd"));
+        System.out.println(taller.esCosteCasiCreciente()); // true
+        System.out.println(taller);
+    }
+}
