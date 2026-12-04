@@ -23,5 +23,10 @@ public class Main {
         System.out.println(taller.buscarCoche("2345bcd"));
         System.out.println(taller.esCosteCasiCreciente()); // true
         System.out.println(taller);
+        
+        System.out.println("Métodos como los del examen de la unidad 2");
+        taller.imprimirGraficoCostes(20);
+        
+        
     }
 }
