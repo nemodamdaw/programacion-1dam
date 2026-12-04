@@ -1,7 +1,10 @@
 package app;
+import java.util.ArrayList;
+import java.util.List;
+
 import modelo.Coche;
 import modelo.Taller;
-
+//esto lo ha hecho Pepito Juanito y Jaimito
 public class Main {
     public static void main(String[] args) {
         Taller taller = new Taller("Taller Nervión");
@@ -28,6 +31,12 @@ public class Main {
         taller.imprimirGraficoCostes(20);
         System.out.println(taller.getCosteTotalRecursivo()); 
         
+        
+        List<Integer> lista = new ArrayList<Integer>();
+        lista.add(4);lista.add(44);lista.add(14);lista.add(24);
+        System.out.println(lista);
+        System.out.println(lista.contains(13));
+        System.out.println(lista.contains(14));
         
     }
 }
