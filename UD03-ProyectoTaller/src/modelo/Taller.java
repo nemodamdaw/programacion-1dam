@@ -157,10 +157,34 @@ public class Taller {
 	}
 
 	// TODO 4: calcular el presupuesto de forma recursiva.
+//	public double getCosteTotalRecursivo() {
+//		return auxiliar(0);
+//	}
+//	
+//
+//	private double auxiliar(int i) {
+//		double res;
+//		if (i==coches.size()) {
+//			res=0.0;
+//		} else {
+//			res=coches.get(i).getCosteReparacion() + auxiliar(i+1);
+//		}
+//		return res;
+//	}
 	public double getCosteTotalRecursivo() {
-		throw new UnsupportedOperationException("Pendiente");
+		return auxiliar(coches.size()-1);
 	}
+	
 
+	private double auxiliar(int i) {
+		double res;
+		if (i==0) {
+			res=coches.get(0).getCosteReparacion();
+		} else {
+			res=coches.get(i).getCosteReparacion() + auxiliar(i-1);
+		}
+		return res;
+	}
 	// TODO 5: buscar un grupo consecutivo de reparaciones.
 	public int primeraVentanaObjetivo(int longitud, double objetivo) {
 		throw new UnsupportedOperationException("Pendiente");
