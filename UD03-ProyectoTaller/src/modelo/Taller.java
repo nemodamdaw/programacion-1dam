@@ -152,8 +152,22 @@ public class Taller {
 	}
 
 	// TODO 3: localizar el primer coche con revisión pendiente.
+//	3. Primera revisión pendiente (relacionado con el ejercicio 3). primeroPendienteRevision(int 
+//			intervalo, int margen): las revisiones se realizan cada intervalo kilómetros. Busca el primer 
+//			coche, en orden de inserción, que esté a una distancia menor o igual que margen de su 
+//			siguiente revisión.  Ejemplo: 
+//			kilómetros [12 000, 19 500, 29 900], intervalo 10 000 y margen 500 → segundo coche. 
+
 	public Coche primeroPendienteRevision(int intervalo, int margen) {
-		throw new UnsupportedOperationException("Pendiente");
+		Coche res = null;
+		for (Coche coche : coches) {
+			int faltaParaRevision = intervalo - coche.getKilometros()%intervalo;
+			if (faltaParaRevision<=margen) {
+				res = coche;
+				break;
+			}
+		}
+		return res;
 	}
 
 	// TODO 4: calcular el presupuesto de forma recursiva.

@@ -38,5 +38,9 @@ public class Main {
         System.out.println(lista.contains(13));
         System.out.println(lista.contains(14));
         
+        System.out.println("Probando el ejercicio de revisiones");
+        System.out.println(taller.getCoches());
+        System.out.println(taller.primeroPendienteRevision(40000, 10000));
+        System.out.println(taller.primeroPendienteRevision(40000, 8000));
     }
 }
