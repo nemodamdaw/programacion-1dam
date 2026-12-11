@@ -1,6 +1,7 @@
 package modelo;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 public class Taller {
@@ -200,8 +201,24 @@ public class Taller {
 		return res;
 	}
 	// TODO 5: buscar un grupo consecutivo de reparaciones.
+//	5. Grupo de reparaciones (relacionado con el ejercicio 6). primeraVentanaObjetivo(int 
+//			longitud, double objetivo): devuelve la posición de inicio del primer grupo de longitud coches 
+//			consecutivos cuya suma de costes alcance o supere el objetivo. Si no existe, devuelve -1. 
+//			Supón que longitud está entre 1 y el tamaño de la lista. Ejemplo: costes [200, 100, 500, 300, 
+//			200], longitud 3 y objetivo 900 → 1. No ordenes la lista.
 	public int primeraVentanaObjetivo(int longitud, double objetivo) {
-		throw new UnsupportedOperationException("Pendiente");
+		Integer res=-1;
+		for (int i = 0; i <= coches.size() - longitud ; i++) {
+			double suma = 0;
+			for (int j = i; j < i+longitud; j++) {
+				suma += coches.get(j).getCosteReparacion();
+			}
+			if (suma>=objetivo) {
+				res=i;
+				break;
+			}
+		}
+		return res;
 	}
 
 	// TODO 6: comprobar la alternancia de cargas de trabajo.
