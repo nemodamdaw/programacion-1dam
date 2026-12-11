@@ -42,5 +42,16 @@ public class Main {
         System.out.println(taller.getCoches());
         System.out.println(taller.primeroPendienteRevision(40000, 10000));
         System.out.println(taller.primeroPendienteRevision(40000, 8000));
+        
+        System.out.println();
+        System.out.println("Probando el ejercicio de alternatesRepairCost");
+        System.out.println(taller.getCoches());
+        System.out.println(taller.alternatesRepairCost(100));
+        System.out.println(taller.alternatesRepairCost(200));
     }
 }
+
+
+
+
+

@@ -205,7 +205,28 @@ public class Taller {
 	}
 
 	// TODO 6: comprobar la alternancia de cargas de trabajo.
+//	6. Alternating repair costs (relacionado con el ejercicio 7, inglés). 
+//	alternatesRepairCost(double threshold): check whether consecutive cars alternate between 
+//	low-cost repairs (cost < threshold) and high-cost repairs (cost >= threshold). 
+	//Return true for 
+//	an empty list or a list with one car. Use English variable names. Example: costs [80, 300, 
+//	120, 500], threshold 200 → true; [80, 120, 300] → false. 
+//	Criterios de este bloque: RA2.d, RA2.f, RA4.c, RA4.e, RA4.i. Se reutilizan también los 
+//	conocimientos de estructuras de control de la UD2.
 	public boolean alternatesRepairCost(double threshold) {
-		throw new UnsupportedOperationException("Pendiente");
+		boolean res=true;
+		for (int i = 1; i < coches.size(); i++) {
+			double actual = coches.get(i).getCosteReparacion();
+			double anterior = coches.get(i-1).getCosteReparacion();
+			if ( (actual>=threshold && anterior>=threshold ) || (actual<threshold && anterior<threshold) ) {
+				res=false;
+				break;
+			}
+		}	
+		return res;
 	}
+	
+	
+	
+	
 }
