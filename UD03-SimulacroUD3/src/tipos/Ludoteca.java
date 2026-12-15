@@ -95,6 +95,30 @@ public class Ludoteca {
 		
 		return res;
 	}
+	
+	//EJERCICIO 4. Parejas de videojuegos (15 min) 
+//	Implementa un método que cuente cuántas parejas de videojuegos distintos de la ludoteca 
+//	suman exactamente objetivo minutos jugados. Cada pareja se cuenta una sola vez: si se 
+//	cuenta A con B, no se puede volver a contar B con A. Un videojuego no puede formar 
+//	pareja consigo mismo. Dos videojuegos distintos pueden tener los mismos minutos. Si hay 
+//	menos de dos videojuegos o ninguna pareja válida, devuelve 0. El objetivo es no negativo. 
+	public Integer contarParejas(Integer objetivo) {
+		Integer res = 0;
+		for (int i = 0; i < videojuegos.size(); i++) {
+			for (int j = i+1; j < videojuegos.size(); j++) {
+				Videojuego unVideoJuego = videojuegos.get(i);
+				Videojuego otroVideoJuego = videojuegos.get(j);
+				if (objetivo.equals(unVideoJuego.getMinutosJugados()+otroVideoJuego.getMinutosJugados())) {
+					res++;
+				}
+			}
+			
+		}
+		return res;
+	}
+	
+	
+	
 }
 
 
