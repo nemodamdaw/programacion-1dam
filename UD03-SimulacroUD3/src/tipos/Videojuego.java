@@ -2,20 +2,20 @@ package tipos;
 
 import java.util.Objects;
 
-public class VideoJuego {
+public class Videojuego {
 	 private final String codigo;
 	 private String titulo;
 	 private Integer minutosJugados;
 	 private Boolean completado;
 	 
-	 public VideoJuego(String codigo, String titulo, Integer minutosJugados, Boolean completado) {
+	 public Videojuego(String codigo, String titulo, Integer minutosJugados, Boolean completado) {
 		this.codigo = codigo;
 		this.titulo = titulo;
 		this.minutosJugados = minutosJugados;
 		this.completado = completado;
 	 }
 
-	 public VideoJuego(String codigo, String titulo) {
+	 public Videojuego(String codigo, String titulo) {
 		this(codigo, titulo, 0, false);
 	 }
 
@@ -70,7 +70,7 @@ public class VideoJuego {
 			return false;
 		if (getClass() != obj.getClass())
 			return false;
-		VideoJuego other = (VideoJuego) obj;
+		Videojuego other = (Videojuego) obj;
 		return Objects.equals(codigo, other.codigo);
 	 }
 
