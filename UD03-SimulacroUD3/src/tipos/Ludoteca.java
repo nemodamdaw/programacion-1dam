@@ -39,6 +39,8 @@ public class Ludoteca {
 //	c) Implementa agregarVideojuego: devuelve false y no modifica la lista si el objeto es null o 
 //	ya existe otro con el mismo código. En caso contrario, añade el objeto y devuelve true. 
 //	Puedes utilizar el método del apartado anterior.
+	
+	//Lo suyo es hacerlo asi
 	public Boolean agregarVideojuego(Videojuego videojuego) {
 		Boolean res=false;
 		if (videojuego!=null && buscarVideojuego(videojuego.getCodigo())==null) {
@@ -47,7 +49,52 @@ public class Ludoteca {
 		}
 		return res;
 	}
+	//de esta segunda forma mola menos
+//	public Boolean agregarVideojuego(Videojuego videojuego) {
+//		Boolean res;
+//		if (videojuego==null || buscarVideojuego(videojuego.getCodigo())!=null) {
+//			res=false;
+//		}
+//		else {
+//			videojuegos.add(videojuego);
+//			res=true;
+//		}
+//		return res;
+//	}
 	
+	//d) Implementa contarVideojuegos, que devuelve el número de elementos registrados. 
+	public Integer contarVideojuegos() {
+		return videojuegos.size();
+	}
+	
+	//Ejercicio3
+//	a) Añade a Ludoteca un método que devuelva una nueva lista con los videojuegos no 
+//	completados, en el mismo orden en el que se registraron. Si no hay ninguno, devuelve una 
+//	lista vacía. No modifiques la lista original.
+	
+	public List<Videojuego> obtenerPendientes(){
+		List<Videojuego> res = new ArrayList<Videojuego>();
+		for (Videojuego v : videojuegos) {
+			if (!v.getCompletado()) {
+				res.add(v);
+			}
+		}
+		
+		return res;
+	}
+	
+//	b) Añade un método que devuelva el videojuego con más minutos jugados. Si hay empate, 
+//	devuelve el primero registrado. Si la ludoteca está vacía, devuelve null. (RA2.d; RA4.c) 
+	public Videojuego masJugado() {
+		Videojuego res=null;
+		for (Videojuego v : videojuegos) {
+			if (res == null || v.getMinutosJugados()>res.getMinutosJugados()) {
+				res=v;
+			}
+		}
+		
+		return res;
+	}
 }
 
 
