@@ -117,7 +117,99 @@ public class Ludoteca {
 		return res;
 	}
 	
+//	EJERCICIO 5. Mayor racha creciente de tiempo de juego (20 min) 
+//	Devuelve el número de videojuegos de la racha consecutiva más larga en la que los 
+//	minutos jugados sean estrictamente crecientes. Una racha termina cuando el siguiente 
+//	videojuego tiene los mismos minutos o menos que el anterior. No se pueden saltar 
+//	videojuegos ni ordenar la lista. Si la ludoteca está vacía, devuelve 0; si tiene un único 
+//	videojuego, devuelve 1. 
+	public Integer mayorRachaCreciente() {
+
+	    int longitudMayor = 0;
+	    int longitudActual = 0;
+	    
+	    if (videojuegos.size() > 0) {
+
+	        longitudMayor = 1;
+	        longitudActual = 1;
+
+	        for (int i = 1; i < videojuegos.size(); i++) {
+
+	            if (videojuegos.get(i).getMinutosJugados() >
+	                videojuegos.get(i - 1).getMinutosJugados()) {
+
+	                longitudActual++;
+
+	            } else {
+	                // Se rompe la racha creciente.
+	                // El videojuego actual es el primer elemento
+	                // de una nueva racha, por eso empezamos en 1 y no en 0.
+	                longitudActual = 1;
+	            }
+
+	            // Actualizamos la mayor racha si hemos superado la anterior.
+	            if (longitudActual > longitudMayor) {
+	                longitudMayor = longitudActual;
+	            }
+	        }
+	    }
+
+	    return longitudMayor;
+	}
 	
+//	EJERCICIO 6. Contar videojuegos completados mediante recursividad 
+//	(10 min) 
+//	Devuelve el número total de videojuegos completados de la ludoteca. Resuélvelo 
+//	obligatoriamente mediante recursividad, sin bucles. Crea un método auxiliar privado que 
+//	reciba un único índice de la lista. Si la ludoteca está vacía, devuelve 0. Comenta el caso 
+//	base y el caso recursivo. 
+	public Integer contarCompletadosRecursivo() {
+
+	    return contarCompletadosRecursivo(0);
+	}
+
+	private Integer contarCompletadosRecursivo(int i) {
+
+	    int contador = 0;
+
+	    // Caso base: hemos llegado al final de la lista.
+	    if (i == videojuegos.size()) {
+	        contador = 0;
+	    } else {
+
+	        // Caso recursivo: contamos el videojuego actual
+	        // si está completado y continuamos con el siguiente.
+	        if (videojuegos.get(i).getCompletado()) {
+	            contador = 1 + contarCompletadosRecursivo(i + 1);
+	        } else {//en este caso no sumamos pero aun asi hay q pasar al siguiente.
+	            contador = contarCompletadosRecursivo(i + 1);
+	        }
+	    }
+
+	    return contador;
+	}
+	
+//	EXERCISE 7. First local maximum (10 min) 
+//	In Ludoteca, write a method that returns the first video game that has strictly more playing 
+//	minutes than both the previous and the next video game. The first and last games cannot be 
+//	local maxima. Return null if no such game exists or if the collection contains fewer than three 
+//	games. Use English names for all local variables. Stop searching as soon as you find the 
+//	first local maximum. Test a case with a local maximum and a case without one in 
+//	TestProyecto. 
+	
+	public Videojuego firstLocalMaximum() {
+	    Videojuego result = null;
+	    for (int i = 1; i < videojuegos.size() - 1; i++) {
+	        int current = videojuegos.get(i).getMinutosJugados();
+	        int previous = videojuegos.get(i - 1).getMinutosJugados();
+	        int next = videojuegos.get(i + 1).getMinutosJugados();
+	        if (current > previous && current > next) {
+	            result = videojuegos.get(i);
+	            break;
+	        }
+	    }
+	    return result;
+	}
 	
 }
 
